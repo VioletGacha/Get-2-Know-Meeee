@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>My Profile</title>
+    <link rel="stylesheet" href="style.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Indie+Flower&display=swap" rel="stylesheet">
+    <style>
+      body {
+        background-color: #e9a3ff;
+        font-family: "Indie Flower", cursive;
+        text-align: center;
+        transition: background-color 0.5s ease;
+        padding-bottom: 50px; /* Add some space at the bottom */
+      }
+
+      .container {
+        max-width: 800px;
+        margin: 0 auto;
+        padding: 20px;
+        background-color: #fff;
+        border-radius: 20px;
+        box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+      }
+
+      img {
+        width: 250px;
+        border-radius: 20px;
+        cursor: pointer;
+        transition: transform 0.2s ease;
+      }
+
+      img:hover {
+        transform: scale(1.05);
+        box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+      }
+
+      .button {
+        background-color: #fff;
+        border: 2px solid #000;
+        border-radius: 12px;
+        padding: 12px 20px;
+        font-size: 20px;
+        cursor: pointer;
+        transition: background-color 0.3s ease;
+        margin-top: 20px;
+      }
+
+      .button:hover {
+        background-color: #d48bff;
+      }
+
+      .secret-fact {
+        display: none;
+        margin-top: 15px;
+        font-size: 30px;
+        color: #000;
+      }
+
+      .secret-btn:hover + .secret-fact {
+        display: block;
+      }
+
+      .inline-image {
+        width: 50px;
+        vertical-align: middle;
+        margin: 0 5px;
+      }
+
+      #more-about-me-page, #music-details-page {
+        display: none; /* These sections are hidden by default */
+        text-align: left;
+        padding: 20px;
+      }
+      
+      #more-about-me-page h2, #music-details-page h2 {
+          text-align: center;
+      }
+
+      #main-profile-page {
+        display: block; /* This section is visible by default */
+      }
+      
+      .list-with-button {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+      }
+      
+      .list-with-button button {
+          margin-left: 10px;
+          margin-top: 0;
+          padding: 8px 15px;
+          font-size: 16px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container" id="main-profile-page">
+      <h1>Hi, I'm Suzanna! UwU</h1>
+      <a href="https://www.viyaura.com/" target="_blank">
+        <img src="https://i.pinimg.com/1200x/e3/e8/ea/e3e8ead98c1e317f7593066845c3b1f6.jpg" alt="My photo" />
+      </a>
+      <p>I love coding, music [playing piano], and reading books!</p>
+      <p>Check out my favorite site by clicking this link or my profile picture: 
+        <a href="https://www.viyaura.com/" target="_blank">Viyaura's Brush Shop</a>
+      </p>
+      <h2>My Favorites</h2>
+      <ul>
+        <li class="list-with-button">
+            <span>🎵 Music: K-pop Demon Hunters songs</span>
+            <button id="know-more-music-btn" class="button">Know more about this</button>
+        </li>
+        <li>🍕 Food: Ice Cream and Cassava Chips</li>
+        <li>🎮 Game: Gacha Club</li>
+        <li>📚 Book: Wings of Fire</li>
+      </ul>
+      <button id="learn-more-btn" class="button">Know more about meh</button>
+    </div>
+
+    <div class="container" id="more-about-me-page">
+      <button id="back-btn-1" class="button">← Back</button>
+      <h2>More About Me</h2>
+      <p>
+        Hi, I'm Suzanna!👁️👄👁️ I'm a creative soul who loves coding <img src="GRAPE JUICEEEEE.jpg" alt="Grape Juice" class="inline-image">, playing piano, and reading fantasy books (Wings of Fire only) <img src="PAPERRRRRTRRRRTRRRRTRT.jpg" alt="Book" class="inline-image">. My dream is to become a counsellor that makes people smile <img src="SQUARESSSSSSSSSSSS.jpg" alt="Pixel Hearts" class="inline-image">💜
+      </p>
+      <hr>
+      <h2>Fun Facts</h2>
+      <p>✨ I can(not) play the piano blindfolded. 🦄<br>
+        ✨ I love collecting plushies. 🦭<br>
+        ✨ I type super fast when I’m excited and mess the words up! 💩</p>
+      <h2>Hover to Reveal a Secret Fact!</h2>
+      <button class="secret-btn button">💜 Hover over me 💜</button>
+      <p class="secret-fact">🌟💅🏻 I didn't know Coding existed 🫦 ✨</p>
+    </div>
+
+    <div class="container" id="music-details-page">
+        <button id="back-btn-2" class="button">← Back</button>
+        <eh2>My Favorite Music</h2>
+        <p>
+            My favorite music is the soundtrack from the K-pop Demon hunters film!
+        </p>
+        <p>Some of my favorite songs are:</p>
+        <ul>
+            <li>**Takedown**</li>
+            <li>**How It's Done**</li>
+            <li>**Golden**</li>
+            <li>**Strategy**</li>
+        </ul>
+        <p>The music perfectly captures the magic and wonder of the movies. It's so energetic and inspiring!</p>
+    </div>
+
+    <script>
+      const mainPage = document.getElementById('main-profile-page');
+      const morePage = document.getElementById('more-about-me-page');
+      const musicPage = document.getElementById('music-details-page');
+
+      const learnMoreBtn = document.getElementById('learn-more-btn');
+      const knowMoreMusicBtn = document.getElementById('know-more-music-btn');
+      const backBtn1 = document.getElementById('back-btn-1');
+      const backBtn2 = document.getElementById('back-btn-2');
+
+      // Show the "More About Me" page and hide the main page
+      learnMoreBtn.addEventListener('click', () => {
+          mainPage.style.display = 'none';
+          morePage.style.display = 'block';
+      });
+
+      // Show the "My Favorite Music" page and hide the main page
+      knowMoreMusicBtn.addEventListener('click', () => {
+          mainPage.style.display = 'none';
+          musicPage.style.display = 'block';
+      });
+
+      // Go back to the main page from the "More About Me" page
+      backBtn1.addEventListener('click', () => {
+          morePage.style.display = 'none';
+          mainPage.style.display = 'block';
+      });
+
+      // Go back to the main page from the "My Favorite Music" page
+      backBtn2.addEventListener('click', () => {
+          musicPage.style.display = 'none';
+          mainPage.style.display = 'block';
+      });
+      </script>
+      

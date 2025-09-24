@@ -1,0 +1,28 @@
+body {
+  background-color: #e9a3ff;
+  font-family: "Indie Flower", cursive;
+  text-align: center;
+}
+
+h1 {
+  color: #000000;
+}
+
+img {
+  border-radius: 50%;
+  margin: 20px 0;
+  width: 200px; /* optional: control image size */
+  cursor: pointer; /* makes it feel like a button */
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+img:hover {
+  transform: scale(1.1); /* zooms in when hovered */
+  box-shadow: 0 8px 20px rgba(0,0,0,0.3); /* adds button-like shadow */
+}
+
+
+p {
+  font-size: 20px;
+  color: #000000;
+}
